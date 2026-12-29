@@ -47,7 +47,7 @@ crwN2ll = function(theta, fixPar, y, noObs, delta, #a, P,
   par[is.na(fixPar)] <- theta
   y <- as.matrix(y)
   argslist = par2arglist(theta, fixPar, y, noObs, delta,
-                          mov.mf, err.mfX, err.mfY, rho=NULL, activity=NULL,
+                          mov.mf, err.mfX, err.mfY, rho, activity,
                           n.errX, n.errY, n.mov, driftMod)
   
   if (driftMod) {

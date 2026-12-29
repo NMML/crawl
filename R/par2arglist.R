@@ -45,8 +45,9 @@ par2arglist = function(theta, fixPar, y, noObs, delta,
   
   # b.drift, sig2.drift, a, and P
   if (driftMod) {
-    theta.drift <- par[(n.errX + n.errY + 2 * n.mov + 1):
-                         (n.errX + n.errY + 2 * n.mov + 2)]
+    # crwMLE places the activity parameter before the two drift parameters.
+    n.activ <- as.integer(!is.null(activity))
+    theta.drift <- par[n.errX + n.errY + 2 * n.mov + n.activ + c(1, 2)]
     out$b.drift <- exp(log(out$b) - log(1+exp(theta.drift[2])))
     out$sig2.drift <- exp(log(out$sig2) + 2 * theta.drift[1]) 
     out$a = c(y[1,1], 0, 0, y[1,2],0, 0)
