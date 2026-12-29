@@ -98,7 +98,7 @@ crwPostIS = function(object.sim, fullPost=TRUE, df=Inf, scale=1, thetaSamp=NULL)
   ###
   ### Process parameters for C++
   ###
-  theta = object.sim$par[is.na(object.sim$fixPar)]
+  theta = par[eInd]
   argslist = par2arglist(theta, fixPar, y, noObs, delta,
                          mov.mf, err.mfX, err.mfY, rho, activity,
                          n.errX, n.errY, n.mov, driftMod)
@@ -119,7 +119,7 @@ crwPostIS = function(object.sim, fullPost=TRUE, df=Inf, scale=1, thetaSamp=NULL)
   isw <- ifelse(is.null(object.sim$thetaSampList) & fullPost==TRUE, out$ll - object.sim$loglik - dens, 0) + ln.prior
   samp <- list(alpha.sim=out$sim,
                locType=object.sim$locType, TimeNum=object.sim$TimeNum, 
-               loglik=out$lly+out$llx, par=par, log.isw = isw)
+               loglik=out$ll, par=par, log.isw = isw)
   samp[[object.sim$Time.name]] = object.sim$TimeNum*ts
   if(object.sim$return_posix) samp[[object.sim$Time.name]] = lubridate::as_datetime(samp[[object.sim$Time.name]])
   class(samp) <- c("crwIS","list")
